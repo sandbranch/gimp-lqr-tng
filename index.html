@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liquid Rescale TNG: seam carving for GIMP 3, painted in the dialog</title>
+<meta name="description" content="A GIMP 3 plug-in for seam carving where you paint, right in its window, what to keep, what to remove and what to keep straight, with a live preview.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Liquid Rescale TNG">
+<meta property="og:description" content="Seam carving for GIMP 3: paint Keep, Remove and Straight in the dialog and see the result beside it. After Carlo Baldassi's Liquid Rescale.">
+<meta property="og:url" content="https://sandbranch.github.io/gimp-lqr-tng/">
+<meta property="og:image" content="https://sandbranch.github.io/gimp-lqr-tng/img/dialog-remove.png">
+<meta name="theme-color" content="#3a3a3e">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="band">
+  <span>sandbranch GIMP plug-ins</span>
+  <span><a href="https://github.com/sandbranch/gimp-lqr-tng">Repository</a> &middot; <a href="https://github.com/sandbranch/gimp-lqr-tng/issues">Issues</a></span>
+</div>
+
+<header class="site">
+  <div class="titles">
+    <h1><a href="./">Liquid Rescale <span class="tng">TNG</span></a></h1>
+    <p class="sub">paint what to keep, carve the rest</p>
+  </div>
+  <!-- three strokes of paint: Keep, Remove, Straight -->
+  <svg class="strokes" viewBox="0 0 760 34" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke-linecap="round" stroke-opacity="0.85">
+      <path d="M12 10 C 90 4, 160 14, 240 9" stroke="#2e9a44" stroke-width="9"/>
+      <path d="M268 22 C 340 15, 420 27, 500 20" stroke="#d63a3a" stroke-width="9"/>
+      <path d="M528 11 L 748 11" stroke="#2a55a8" stroke-width="9"/>
+    </g>
+  </svg>
+</header>
+
+<div class="wrap">
+
+<nav class="side" aria-label="Site">
+  <div class="grp">
+    <h3 class="g">Main</h3>
+    <ul>
+      <li><a href="#welcome">Welcome</a></li>
+      <li><a href="#examples">Example</a></li>
+      <li><a href="#get">Download</a></li>
+    </ul>
+  </div>
+  <div class="grp">
+    <h3 class="r">Docs</h3>
+    <ul>
+      <li><a href="#paint">The dialog</a></li>
+      <li><a href="#masks">Stored masks</a></li>
+      <li><a href="#requirements">Requirements</a></li>
+      <li><a href="#tests">Tests</a></li>
+    </ul>
+  </div>
+  <div class="grp">
+    <h3 class="b">About</h3>
+    <ul>
+      <li><a href="#original">The original</a></li>
+      <li><a href="#license">License</a></li>
+    </ul>
+  </div>
+  <div class="grp">
+    <h3>Links</h3>
+    <ul>
+      <li><a href="https://github.com/sandbranch/gimp-lqr-tng">TNG on GitHub</a></li>
+      <li><a href="https://github.com/sandbranch/gimp-lqr-tng/issues">Report a bug</a></li>
+      <li><a href="https://sandbranch.github.io/gimp-lqr/">Liquid Rescale for GIMP 3</a></li>
+      <li><a href="https://liquidrescale.wikidot.com/">The original site</a></li>
+      <li><a href="https://github.com/carlobaldassi/liblqr">LqR library</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+
+<h2 class="page-title" id="welcome">Welcome</h2>
+
+<p>Liquid Rescale TNG (The Next Generation) is a GIMP 3 plug-in for seam
+carving (&ldquo;liquid rescale&rdquo;, content-aware scaling) where you paint,
+right in its window, what to keep and what to remove.</p>
+
+<p><em>Layer &gt; Liquid Rescale TNG&hellip;</em> opens a window with the layer
+on the left and the result, as it will be, on the right. The result is carved
+again a moment after every change.</p>
+
+<figure>
+  <img src="img/dialog-remove.png" width="1055" height="751"
+       alt="The Liquid Rescale TNG dialog: a generated scene of sky, grass, a green tree and a red post painted to remove on the left, and on the right the preview with the post gone, 455 by 300 pixels.">
+  <figcaption>The dialog, with the red post painted to remove and a stroke of
+  Straight in the sky.</figcaption>
+</figure>
+
+<p>It follows the <a href="https://sandbranch.github.io/gimp-lqr/">Liquid Rescale</a>
+plug-in by Carlo Baldassi and uses his library, liblqr, for the carving. Where
+Liquid Rescale has you paint mask layers on the canvas, TNG puts the brush in
+its own dialog.</p>
+
+<h2 id="examples">Example</h2>
+<div class="pair">
+  <figure>
+    <h4>Original</h4>
+    <img src="img/original.png" width="480" height="300"
+         alt="The test scene, 480 by 300 pixels: blue sky, grass, a green tree with a brown trunk on the left and a thin red post on the right.">
+  </figure>
+  <figure>
+    <h4>Spot the differences</h4>
+    <img src="img/result.png" width="455" height="300"
+         alt="The same scene after carving, 455 by 300 pixels: the red post is gone, the tree is whole.">
+  </figure>
+</div>
+<p class="pair-note">The post was painted with <span class="key remove">Remove</span>,
+then <em>Size to remove the red</em> set the width to 455, just enough for all of
+the red to go. This is the scene the plug-in's own GUI test paints and checks:
+the post gone, the tree whole.</p>
+
+<h2 id="paint">The dialog</h2>
+<ul class="tools">
+  <li class="k"><span class="key keep">Keep</span> paint what must keep its shape,
+  such as people and faces. The seams go around it.</li>
+  <li class="r"><span class="key remove">Remove</span> paint what should go. The
+  seams go through it first. <strong>Size to remove the red</strong> makes the
+  layer just enough smaller for all of the red to go.</li>
+  <li class="s"><span class="key straight">Straight</span> paint over lines that must
+  stay straight, such as a horizon, a pole or the edge of a building: the seams
+  bend less there (liblqr's rigidity mask). Straight can lie over Keep (shown
+  striped), but not over Remove.</li>
+  <li><span class="key eraser">Eraser</span>, or the right mouse button, takes all
+  paint away; <strong>Undo</strong> takes back a stroke.</li>
+</ul>
+
+<dl class="opts">
+  <dt>Size</dt>
+  <dd>Width and height, linked in proportion by the chain button (off to start
+  with), as in GIMP's Scale dialog.</dd>
+  <dt>After carving</dt>
+  <dd>Crop the image to the result, keep the image size, carve back to the
+  original size (the red stays gone), or scale back with ordinary scaling as the
+  Liquid Rescale plug-in does: both sides, the width only or the height only.</dd>
+  <dt>Output</dt>
+  <dd>Change the layer, a new layer above it, or a new image.</dd>
+  <dt>Fine tune</dt>
+  <dd>Rigidity, mask strength, the largest enlarging step, whether the mask layers
+  are carved along, what counts as important (energy), which side goes first, and
+  <strong>Draw the seams</strong>: the paths of the pixels taken away or added, on
+  a new layer, from yellow to dark red as in the Liquid Rescale plug-in.</dd>
+</dl>
+
+<p>It works on RGB and gray layers of every precision (8, 16, 32 bit, float),
+with or without alpha, and carves a layer mask along.</p>
+
+<h3 id="masks">Stored masks</h3>
+<p>The painted masks are stored as hidden layers next to the layer and carved
+along with it, so the next run starts from them (also <em>Filters &gt; Repeat</em>).
+From scripts, any layer can be a mask (<code>keep-layer</code>,
+<code>remove-layer</code>, <code>rigidity-layer</code>): its painted pixels, not
+transparent and not black, count. The procedure returns the result layer and
+its image.</p>
+
+<h2 id="get">Download</h2>
+
+<p><strong>The first release, 0.1.0, is being prepared and is not published
+yet.</strong> Until it is, build from source. You need meson, ninja, a C compiler
+and the GIMP 3 development files; on Debian and Ubuntu:</p>
+<pre>sudo apt install gimp libgimp-3.0-dev meson ninja-build</pre>
+
+<pre>git clone https://github.com/sandbranch/gimp-lqr-tng
+cd gimp-lqr-tng
+meson setup build -Dplugindir=$HOME/.config/GIMP/3.2/plug-ins
+ninja -C build install</pre>
+<p>Restart GIMP after installing. liblqr is used from the system
+(<code>liblqr-1-dev</code>) or built in (<code>-Dbundled_liblqr=enabled</code>
+to always build it in).</p>
+
+<h3 id="requirements">Requirements</h3>
+<ul>
+  <li>The native GIMP 3.0 or newer</li>
+  <li>meson, ninja and a C compiler to build it</li>
+  <li>liblqr 0.4.0 or newer, or nothing: it is built in when missing</li>
+</ul>
+
+<h3 id="tests">Tests</h3>
+<pre>tests/run.sh           # unit tests, then the plug-in in a GIMP without a window
+tests/run.sh --asan    # the same with AddressSanitizer and UBSan</pre>
+<p>The unit tests check the seam carving and the masks without GIMP; the GIMP
+tests run the plug-in on generated images of every precision and type and check
+the results pixel by pixel, in a throwaway GIMP profile.
+<code>tests/gui/gui-test.sh</code> drives the dialog itself, as a user would.</p>
+
+<h2 id="original">The original</h2>
+<p>Liquid Rescale TNG follows the <a href="https://liquidrescale.wikidot.com/">Liquid
+Rescale</a> plug-in by <strong>Carlo Baldassi</strong>
+(<a href="https://github.com/carlobaldassi/gimp-lqr-plugin">gimp-lqr-plugin</a>, GIMP 2),
+whose library <a href="https://github.com/carlobaldassi/liblqr">liblqr</a> does the
+seam carving. The algorithm is Shai Avidan and Ariel Shamir's
+<a href="https://faculty.idc.ac.il/arik/SCWeb/imret/imret.pdf">Seam Carving for
+Content-Aware Image Resizing</a>. TNG is a new plug-in, not a port, written by
+<a href="https://github.com/sandbranch">sandbranch</a>.</p>
+
+<div class="sibling">
+  <span class="seams" aria-hidden="true"></span>
+  <strong>Its elder: <a href="https://sandbranch.github.io/gimp-lqr/">Liquid Rescale for GIMP 3</a>.</strong>
+  The faithful GIMP 3 port of the original plug-in, with its own workflow of
+  mask layers painted on the canvas, and its interactive mode.
+</div>
+
+<h2 id="license">License</h2>
+<p>GNU General Public License, version 3 or later (see <code>COPYING</code>).
+liblqr is under the LGPL version 3 or later.</p>
+
+</main>
+</div>
+
+<footer class="site">
+  <a href="https://github.com/sandbranch/gimp-lqr-tng">github.com/sandbranch/gimp-lqr-tng</a>
+  &middot; <a href="https://github.com/sandbranch/gimp-lqr-tng/issues">issues</a>
+  &middot; after Liquid Rescale by Carlo Baldassi
+</footer>
+
+</body>
+</html>
