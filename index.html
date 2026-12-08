@@ -241,8 +241,18 @@ its image.</p>
 
 <h2 id="get">Download</h2>
 
-<p><strong>The first release, 0.1.0, is being prepared and is not published
-yet.</strong> Until it is, build from source. You need meson, ninja, a C compiler
+<p><strong>Release 0.1.0:</strong>
+<a href="https://github.com/sandbranch/gimp-lqr-tng/releases/download/v0.1.0/gimp-lqr-tng-0.1.0-linux-x86_64.tar.gz"><code>gimp-lqr-tng-0.1.0-linux-x86_64.tar.gz</code></a>
+(<a href="https://github.com/sandbranch/gimp-lqr-tng/releases/download/v0.1.0/SHA256SUMS">SHA256SUMS</a>,
+<a href="https://github.com/sandbranch/gimp-lqr-tng/releases/tag/v0.1.0">release notes</a>).
+Extract it into your home folder and restart GIMP:</p>
+<pre>tar -xzf gimp-lqr-tng-0.1.0-linux-x86_64.tar.gz -C ~</pre>
+<p>That puts the plug-in in <code>~/.config/GIMP/3.2/plug-ins/gimp-lqr-tng/</code>;
+<code>INSTALL.txt</code> there says how to uninstall. Built on Ubuntu 26.04.1 LTS
+(x86_64) against GIMP 3.2.8 and GEGL 0.4.72, for the native GIMP (not the Flatpak
+or Snap), and checked only there.</p>
+
+<p><strong>From source</strong>, on other systems. You need meson, ninja, a C compiler
 and the GIMP 3 development files; on Debian and Ubuntu:</p>
 <pre>sudo apt install gimp libgimp-3.0-dev meson ninja-build</pre>
 
