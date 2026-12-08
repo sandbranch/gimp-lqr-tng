@@ -301,3 +301,10 @@ nav.side h3.b { border-bottom: 3px solid var(--straight); }
   background: repeating-linear-gradient(180deg, #e8c800 0 2px, #fff 2px 3px, #c44a00 3px 5px, #fff 5px 6px, #4a0000 6px 8px);
 }
 @media (max-width: 860px) { .strokes { margin-left: 0; } }
+
+/* photo examples: original, scaled, carved side by side; the columns are
+   set per row in proportion to the widths, so the heights line up */
+.pair.three { max-width: none; gap: 1em; }
+@media (max-width: 560px) {
+  .pair.three { grid-template-columns: 1fr !important; }
+}

@@ -42,7 +42,7 @@
     <h3 class="g">Main</h3>
     <ul>
       <li><a href="#welcome">Welcome</a></li>
-      <li><a href="#examples">Example</a></li>
+      <li><a href="#examples">Examples</a></li>
       <li><a href="#get">Download</a></li>
     </ul>
   </div>
@@ -98,7 +98,7 @@ plug-in by Carlo Baldassi and uses his library, liblqr, for the carving. Where
 Liquid Rescale has you paint mask layers on the canvas, TNG puts the brush in
 its own dialog.</p>
 
-<h2 id="examples">Example</h2>
+<h2 id="examples">Examples</h2>
 <div class="pair">
   <figure>
     <h4>Original</h4>
@@ -115,6 +115,86 @@ its own dialog.</p>
 then <em>Size to remove the red</em> set the width to 455, just enough for all of
 the red to go. This is the scene the plug-in's own GUI test paints and checks:
 the post gone, the tree whole.</p>
+
+<h3 id="photo-tree">A lone tree, from 16:9 to almost square</h3>
+<div class="pair three" style="grid-template-columns: 1280fr 860fr 860fr">
+  <figure>
+    <h4>Original</h4>
+    <img src="img/tree.jpg" width="1280" height="720" loading="lazy"
+         alt="A broad lone tree in a field of dry golden grass under a blue sky with small clouds; a person in red stands at its trunk.">
+  </figure>
+  <figure>
+    <h4>Scaled</h4>
+    <img src="img/tree-scaled.jpg" width="860" height="720" loading="lazy"
+         alt="The same photo scaled the ordinary way to 860 pixels wide: the tree is squeezed thin and tall.">
+  </figure>
+  <figure>
+    <h4>Liquid Rescale TNG</h4>
+    <img src="img/tree-carved.jpg" width="860" height="720" loading="lazy"
+         alt="The same photo carved to 860 pixels wide: the tree keeps its full round crown, and sky and grass are taken away at the sides.">
+  </figure>
+</div>
+<p class="pair-note">1280 to 860 pixels wide. <span class="key keep">Keep</span>
+was painted over the crown, the trunk with the person at it, and the
+photographer's name in the corner; the seams went through sky and grass.
+Photo: <a href="https://commons.wikimedia.org/wiki/File:In_the_shade_of_the_lone_tree_(Unsplash).jpg">In the shade of the lone tree</a>,
+Sean Brown, CC0.</p>
+
+<h3 id="photo-boat">A boat on the beach</h3>
+<div class="pair three" style="grid-template-columns: 1280fr 880fr 880fr">
+  <figure>
+    <h4>Original</h4>
+    <img src="img/boat.jpg" width="1280" height="753" loading="lazy"
+         alt="A fishing boat drawn up on a sandy beach, green and white, under yellow and pink covers; surf and a straight sea horizon behind it.">
+  </figure>
+  <figure>
+    <h4>Scaled</h4>
+    <img src="img/boat-scaled.jpg" width="880" height="753" loading="lazy"
+         alt="The same photo scaled the ordinary way to 880 pixels wide: the boat is short and stubby.">
+  </figure>
+  <figure>
+    <h4>Liquid Rescale TNG</h4>
+    <img src="img/boat-carved.jpg" width="880" height="753" loading="lazy"
+         alt="The same photo carved to 880 pixels wide: the boat keeps its length and shape, with less sand and sea around it; the horizon is still straight.">
+  </figure>
+</div>
+<p class="pair-note">1280 to 880 pixels wide. <span class="key keep">Keep</span>
+over the boat, <span class="key straight">Straight</span> along the horizon.
+Photo: <a href="https://commons.wikimedia.org/wiki/File:Fishing_boats,_morning,_Beach,_Rincon_de_la_Victoria,_Andalusia,_Spain.jpg">Fishing boats, morning, Beach, Rincon de la Victoria</a>,
+Jebulon, CC0.</p>
+
+<h3 id="photo-lighthouse">A post in front of a lighthouse</h3>
+<div class="pair">
+  <figure>
+    <h4>Original</h4>
+    <img src="img/lighthouse.jpg" width="1280" height="854" loading="lazy"
+         alt="A white lighthouse at the end of a breakwater, people on the pier, hills across the water; a rusty post with a sign stands in front of the pier.">
+  </figure>
+  <figure>
+    <h4>Spot the differences</h4>
+    <img src="img/lighthouse-carved.jpg" width="1280" height="854" loading="lazy"
+         alt="The same photo at the same size: the rusty post and its sign are gone, the lighthouse and the people are as they were.">
+  </figure>
+  <figure>
+    <img src="img/lighthouse-detail.jpg" width="400" height="260" loading="lazy"
+         alt="Close up before: the rusty post and the sign on its pole in front of the pier wall.">
+  </figure>
+  <figure>
+    <img src="img/lighthouse-carved-detail.jpg" width="400" height="260" loading="lazy"
+         alt="Close up after: the pier wall and the people behind it, no post.">
+  </figure>
+</div>
+<p class="pair-note"><span class="key remove">Remove</span> over the post and
+its sign, <span class="key keep">Keep</span> over the lighthouse and the people
+next to it, <span class="key straight">Straight</span> along the shore line. The
+layer was carved 70 pixels narrower, then <em>Carve back to the original
+size</em>: the post stays gone and the photo keeps its 1280 by 854 pixels.
+Photo: <a href="https://commons.wikimedia.org/wiki/File:Wollongong_Breakwater_Lighthouse_(21351551761).jpg">Wollongong Breakwater Lighthouse</a>,
+Bernard Spragg, CC0.</p>
+
+<p>All three are the plug-in's own results, run without its window with the
+masks as layers: <a href="https://github.com/sandbranch/gimp-lqr-tng/tree/gh-pages/tools">tools/make-photo-examples.sh</a>
+on this page's branch makes them again.</p>
 
 <h2 id="paint">The dialog</h2>
 <ul class="tools">
