@@ -84,6 +84,18 @@ a port: the faithful GIMP 3 port of Liquid Rescale, with its own workflow
 of mask layers painted on the canvas, lives at
 [github.com/sandbranch/gimp-lqr](https://github.com/sandbranch/gimp-lqr).
 
+## Download
+
+[Release 0.1.0](https://github.com/sandbranch/gimp-lqr-tng/releases/tag/v0.1.0) has a build for Linux
+x86_64, [`gimp-lqr-tng-0.1.0-linux-x86_64.tar.gz`](https://github.com/sandbranch/gimp-lqr-tng/releases/download/v0.1.0/gimp-lqr-tng-0.1.0-linux-x86_64.tar.gz).
+Extract it into your home folder and restart GIMP:
+
+    tar -xzf gimp-lqr-tng-0.1.0-linux-x86_64.tar.gz -C ~
+
+It was built on Ubuntu 26.04.1 LTS (x86_64) against GIMP 3.2.8 and GEGL
+0.4.72, for the native GIMP (not the Flatpak or Snap), and checked only
+there. On other systems, or to build it yourself, build from source as below.
+
 ## Building and installing
 
 For the native GIMP 3. Needs meson, ninja, a C compiler and the GIMP 3
